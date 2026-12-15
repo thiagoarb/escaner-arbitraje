@@ -6,19 +6,18 @@ import urllib.parse
 
 API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 REGIONS = "eu,uk"
-MARKETS = "h2h"
+# 3 mercados en simultáneo para tener más opciones
+MARKETS = "h2h,totals,spreads"
 ODDS_FORMAT = "decimal"
 
-# Filtro de tiempo (en UTC):
-# Solo partidos que empiecen desde (ahora - MINUTOS_TOLERANCIA_INICIO)
-# hasta (ahora + MAX_HORAS_ADELANTE)
+# Ventana de partidos próximos: hasta 6 horas adelante
 MINUTOS_TOLERANCIA_INICIO = 0
 MAX_HORAS_ADELANTE = 6
 
-# Filtros de realismo:
+# Filtros de ganancia realista
 CASAS_PERMITIDAS = []
-GANANCIA_MIN_PCT = 0.2
-GANANCIA_MAX_PCT = 8.0
+GANANCIA_MIN_PCT = 1.0
+GANANCIA_MAX_PCT = 10.0
 
 
 def fetch_json(url):
@@ -34,7 +33,6 @@ def parsear_hora_iso(valor_iso):
     if not valor_iso:
         return None
     try:
-        # Maneja sufijo "Z" o desplazamiento "+00:00"
         normalizado = valor_iso.replace("Z", "+00:00")
         dt = datetime.fromisoformat(normalizado)
         if dt.tzinfo is None:
@@ -48,10 +46,8 @@ def partido_en_ventana_proxima(evento, ahora_utc):
     inicio_dt = parsear_hora_iso(evento.get("commence_time"))
     if not inicio_dt:
         return False
-
     limite_inferior = ahora_utc - timedelta(minutes=MINUTOS_TOLERANCIA_INICIO)
     limite_superior = ahora_utc + timedelta(hours=MAX_HORAS_ADELANTE)
-
     return limite_inferior <= inicio_dt <= limite_superior
 
 
@@ -62,40 +58,11 @@ def casa_habilitada(nombre_casa):
     return any(permitida.strip().lower() in nombre_limpio for permitida in CASAS_PERMITIDAS)
 
 
-def calcular_arbitraje_evento(evento):
-    bookmakers = evento.get("bookmakers") or []
-    if not bookmakers:
+def evaluar_grupo_mercado(evento, tipo_mercado, mejores_por_opcion, casas_usadas):
+    if len(mejores_por_opcion) < 2 or len(casas_usadas) < 2:
         return None
 
-    mejores = {}
-    casas_usadas = set()
-
-    for casa in bookmakers:
-        nombre_casa = casa.get("title") or casa.get("key") or ""
-        if not nombre_casa or not casa_habilitada(nombre_casa):
-            continue
-
-        for mercado in (casa.get("markets") or []):
-            if mercado.get("key") != "h2h":
-                continue
-            for opcion in (mercado.get("outcomes") or []):
-                nombre_op = opcion.get("name")
-                cuota = opcion.get("price")
-                if not nombre_op or not isinstance(cuota, (int, float)) or cuota <= 1.01:
-                    continue
-
-                if nombre_op not in mejores or cuota > mejores[nombre_op]["cuota"]:
-                    mejores[nombre_op] = {
-                        "resultado": nombre_op,
-                        "casa": nombre_casa,
-                        "cuota": float(cuota),
-                    }
-                    casas_usadas.add(nombre_casa)
-
-    if len(mejores) < 2 or len(casas_usadas) < 2:
-        return None
-
-    suma_inversa = sum(1.0 / item["cuota"] for item in mejores.values())
+    suma_inversa = sum(1.0 / item["cuota"] for item in mejores_por_opcion.values())
     if suma_inversa >= 1.0:
         return None
 
@@ -104,10 +71,10 @@ def calcular_arbitraje_evento(evento):
         return None
 
     apuestas = []
-    for item in mejores.values():
+    for item in mejores_por_opcion.values():
         proporcion_stake = ((1.0 / item["cuota"]) / suma_inversa) * 100.0
         apuestas.append({
-            "resultado": item["resultado"],
+            "resultado": item["etiqueta"],
             "casa": item["casa"],
             "cuota": round(item["cuota"], 3),
             "porcentaje_stake": round(proporcion_stake, 2),
@@ -115,11 +82,97 @@ def calcular_arbitraje_evento(evento):
 
     return {
         "deporte": evento.get("sport_title") or evento.get("sport_key") or "Deporte",
+        "mercado": tipo_mercado,
         "partido": f"{evento.get('home_team', 'Local')} vs {evento.get('away_team', 'Visitante')}",
         "inicio": evento.get("commence_time", ""),
         "ganancia_pct": round(ganancia_pct, 2),
         "apuestas": apuestas,
     }
+
+
+def calcular_arbitrajes_evento(evento):
+    bookmakers = evento.get("bookmakers") or []
+    if not bookmakers:
+        return []
+
+    resultados_evento = []
+    mejores_h2h = {}
+    casas_h2h = set()
+    grupos_lineas = {}
+
+    for casa in bookmakers:
+        nombre_casa = casa.get("title") or casa.get("key") or ""
+        if not nombre_casa or not casa_habilitada(nombre_casa):
+            continue
+
+        for mercado in (casa.get("markets") or []):
+            m_key = mercado.get("key")
+            outcomes = mercado.get("outcomes") or []
+
+            if m_key == "h2h":
+                for op in outcomes:
+                    nombre_op = op.get("name")
+                    cuota = op.get("price")
+                    if not nombre_op or not isinstance(cuota, (int, float)) or cuota <= 1.01:
+                        continue
+                    if nombre_op not in mejores_h2h or cuota > mejores_h2h[nombre_op]["cuota"]:
+                        mejores_h2h[nombre_op] = {
+                            "etiqueta": nombre_op,
+                            "casa": nombre_casa,
+                            "cuota": float(cuota),
+                        }
+                        casas_h2h.add(nombre_casa)
+
+            elif m_key == "totals":
+                for op in outcomes:
+                    nombre_op = op.get("name")
+                    punto = op.get("point")
+                    cuota = op.get("price")
+                    if nombre_op not in ("Over", "Under") or punto is None or not isinstance(cuota, (int, float)) or cuota <= 1.01:
+                        continue
+                    clave_linea = f"totals_{punto}"
+                    grupos_lineas.setdefault(clave_linea, {"tipo": f"Total ({punto})", "mejores": {}, "casas": set()})
+                    etiqueta = f"{'Más de' if nombre_op == 'Over' else 'Menos de'} {punto}"
+                    actual = grupos_lineas[clave_linea]["mejores"].get(nombre_op)
+                    if not actual or cuota > actual["cuota"]:
+                        grupos_lineas[clave_linea]["mejores"][nombre_op] = {
+                            "etiqueta": etiqueta,
+                            "casa": nombre_casa,
+                            "cuota": float(cuota),
+                        }
+                        grupos_lineas[clave_linea]["casas"].add(nombre_casa)
+
+            elif m_key == "spreads":
+                for op in outcomes:
+                    nombre_op = op.get("name")
+                    punto = op.get("point")
+                    cuota = op.get("price")
+                    if not nombre_op or punto is None or not isinstance(cuota, (int, float)) or cuota <= 1.01:
+                        continue
+                    linea_abs = abs(float(punto))
+                    clave_linea = f"spreads_{linea_abs}"
+                    grupos_lineas.setdefault(clave_linea, {"tipo": f"Hándicap ({linea_abs})", "mejores": {}, "casas": set()})
+                    signo = "+" if float(punto) > 0 else ""
+                    etiqueta = f"{nombre_op} ({signo}{punto})"
+                    actual = grupos_lineas[clave_linea]["mejores"].get(nombre_op)
+                    if not actual or cuota > actual["cuota"]:
+                        grupos_lineas[clave_linea]["mejores"][nombre_op] = {
+                            "etiqueta": etiqueta,
+                            "casa": nombre_casa,
+                            "cuota": float(cuota),
+                        }
+                        grupos_lineas[clave_linea]["casas"].add(nombre_casa)
+
+    arb_h2h = evaluar_grupo_mercado(evento, "Ganador (1X2 / ML)", mejores_h2h, casas_h2h)
+    if arb_h2h:
+        resultados_evento.append(arb_h2h)
+
+    for grupo in grupos_lineas.values():
+        arb_linea = evaluar_grupo_mercado(evento, grupo["tipo"], grupo["mejores"], grupo["casas"])
+        if arb_linea:
+            resultados_evento.append(arb_linea)
+
+    return resultados_evento
 
 
 def main():
@@ -156,13 +209,12 @@ def main():
                     for ev in eventos:
                         if not partido_en_ventana_proxima(ev, ahora_utc):
                             continue
-                        arb = calcular_arbitraje_evento(ev)
-                        if arb:
-                            oportunidades.append(arb)
+                        arbs = calcular_arbitrajes_evento(ev)
+                        oportunidades.extend(arbs)
             except Exception as e:
                 print(f"Aviso en {sport_key}: {e}")
 
-    oportunidades.sort(key=lambda x: (x["inicio"], -x["ganancia_pct"]))
+    oportunidades.sort(key=lambda x: x["ganancia_pct"], reverse=True)
 
     salida = {
         "actualizado_utc": ahora_utc.strftime("%Y-%m-%d %H:%M UTC"),
@@ -177,7 +229,7 @@ def main():
     with open("oportunidades.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
 
-    print(f"Listo: {len(oportunidades)} oportunidades próximas en {ligas_revisadas} ligas. Restantes: {remaining}")
+    print(f"Listo: {len(oportunidades)} oportunidades en {ligas_revisadas} ligas. Restantes: {remaining}")
 
 
 if __name__ == "__main__":
