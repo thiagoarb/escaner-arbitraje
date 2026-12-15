@@ -1,0 +1,1187 @@
+{
+  "actualizado_utc": "2026-12-15 18:42 UTC",
+  "ligas_revisadas": 68,
+  "creditos_restantes": "444",
+  "creditos_usados": "56",
+  "total_oportunidades": 46,
+  "oportunidades": [
+    {
+      "deporte": "Liiga",
+      "partido": "KooKoo vs KalPa",
+      "inicio": "2026-12-15T16:30:00Z",
+      "ganancia_pct": 21.26,
+      "apuestas": [
+        {
+          "resultado": "KalPa",
+          "casa": "Winamax (FR)",
+          "cuota": 100.0,
+          "porcentaje_stake": 1.21
+        },
+        {
+          "resultado": "KooKoo",
+          "casa": "Betclic (FR)",
+          "cuota": 1.45,
+          "porcentaje_stake": 83.63
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Winamax (DE)",
+          "cuota": 8.0,
+          "porcentaje_stake": 15.16
+        }
+      ]
+    },
+    {
+      "deporte": "Copa del Rey",
+      "partido": "Zamora CF vs Real Betis",
+      "inicio": "2026-12-15T18:01:00Z",
+      "ganancia_pct": 20.84,
+      "apuestas": [
+        {
+          "resultado": "Real Betis",
+          "casa": "Pinnacle",
+          "cuota": 1.52,
+          "porcentaje_stake": 79.5
+        },
+        {
+          "resultado": "Zamora CF",
+          "casa": "Betfair",
+          "cuota": 29.0,
+          "porcentaje_stake": 4.17
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 7.4,
+          "porcentaje_stake": 16.33
+        }
+      ]
+    },
+    {
+      "deporte": "Basketball Euroleague",
+      "partido": "Anadolu Efes vs KK Partizan NIS",
+      "inicio": "2026-12-15T17:16:00Z",
+      "ganancia_pct": 9.16,
+      "apuestas": [
+        {
+          "resultado": "Anadolu Efes",
+          "casa": "MyBookie.ag",
+          "cuota": 1.7,
+          "porcentaje_stake": 64.21
+        },
+        {
+          "resultado": "KK Partizan NIS",
+          "casa": "Betfair",
+          "cuota": 3.05,
+          "porcentaje_stake": 35.79
+        }
+      ]
+    },
+    {
+      "deporte": "EFL Cup",
+      "partido": "Manchester City vs Bradford City",
+      "inicio": "2026-12-15T20:00:00Z",
+      "ganancia_pct": 3.92,
+      "apuestas": [
+        {
+          "resultado": "Bradford City",
+          "casa": "Matchbook",
+          "cuota": 18.5,
+          "porcentaje_stake": 5.62
+        },
+        {
+          "resultado": "Manchester City",
+          "casa": "1xBet",
+          "cuota": 1.23,
+          "porcentaje_stake": 84.49
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Matchbook",
+          "cuota": 10.5,
+          "porcentaje_stake": 9.9
+        }
+      ]
+    },
+    {
+      "deporte": "Basketball Euroleague",
+      "partido": "Maccabi Tel Aviv vs Žalgiris",
+      "inicio": "2026-12-15T17:01:00Z",
+      "ganancia_pct": 3.77,
+      "apuestas": [
+        {
+          "resultado": "Maccabi Tel Aviv",
+          "casa": "Pinnacle",
+          "cuota": 11.57,
+          "porcentaje_stake": 8.97
+        },
+        {
+          "resultado": "Žalgiris",
+          "casa": "MyBookie.ag",
+          "cuota": 1.14,
+          "porcentaje_stake": 91.03
+        }
+      ]
+    },
+    {
+      "deporte": "League 1",
+      "partido": "Stockport County FC vs Milton Keynes Dons",
+      "inicio": "2026-12-19T15:00:00Z",
+      "ganancia_pct": 2.46,
+      "apuestas": [
+        {
+          "resultado": "Milton Keynes Dons",
+          "casa": "Unibet (NL)",
+          "cuota": 5.8,
+          "porcentaje_stake": 17.66
+        },
+        {
+          "resultado": "Stockport County FC",
+          "casa": "Betfair",
+          "cuota": 1.72,
+          "porcentaje_stake": 59.57
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (NL)",
+          "cuota": 4.5,
+          "porcentaje_stake": 22.77
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Brighton and Hove Albion vs Ipswich Town",
+      "inicio": "2026-12-20T14:00:00Z",
+      "ganancia_pct": 2.44,
+      "apuestas": [
+        {
+          "resultado": "Brighton and Hove Albion",
+          "casa": "1xBet",
+          "cuota": 1.4,
+          "porcentaje_stake": 73.17
+        },
+        {
+          "resultado": "Ipswich Town",
+          "casa": "Betfair",
+          "cuota": 10.5,
+          "porcentaje_stake": 9.76
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 6.0,
+          "porcentaje_stake": 17.07
+        }
+      ]
+    },
+    {
+      "deporte": "Coupe de France",
+      "partido": "Châteaubriant vs Brest",
+      "inicio": "2026-12-19T17:00:00Z",
+      "ganancia_pct": 2.22,
+      "apuestas": [
+        {
+          "resultado": "Brest",
+          "casa": "Unibet (SE)",
+          "cuota": 1.27,
+          "porcentaje_stake": 80.49
+        },
+        {
+          "resultado": "Châteaubriant",
+          "casa": "1xBet",
+          "cuota": 15.0,
+          "porcentaje_stake": 6.81
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 8.05,
+          "porcentaje_stake": 12.7
+        }
+      ]
+    },
+    {
+      "deporte": "La Liga - Spain",
+      "partido": "Athletic Bilbao vs Real Betis",
+      "inicio": "2026-12-21T20:00:00Z",
+      "ganancia_pct": 2.12,
+      "apuestas": [
+        {
+          "resultado": "Athletic Bilbao",
+          "casa": "1xBet",
+          "cuota": 2.16,
+          "porcentaje_stake": 47.28
+        },
+        {
+          "resultado": "Real Betis",
+          "casa": "Betfair",
+          "cuota": 3.8,
+          "porcentaje_stake": 26.87
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Matchbook",
+          "cuota": 3.95,
+          "porcentaje_stake": 25.85
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Bournemouth vs Coventry City",
+      "inicio": "2026-12-19T15:00:00Z",
+      "ganancia_pct": 1.55,
+      "apuestas": [
+        {
+          "resultado": "Bournemouth",
+          "casa": "GTbets",
+          "cuota": 1.46,
+          "porcentaje_stake": 69.56
+        },
+        {
+          "resultado": "Coventry City",
+          "casa": "Matchbook",
+          "cuota": 9.0,
+          "porcentaje_stake": 11.28
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 5.3,
+          "porcentaje_stake": 19.16
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Everton vs Sunderland",
+      "inicio": "2026-12-26T15:00:00Z",
+      "ganancia_pct": 1.38,
+      "apuestas": [
+        {
+          "resultado": "Everton",
+          "casa": "1xBet",
+          "cuota": 2.09,
+          "porcentaje_stake": 48.51
+        },
+        {
+          "resultado": "Sunderland",
+          "casa": "Betfair",
+          "cuota": 4.5,
+          "porcentaje_stake": 22.53
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Tipico",
+          "cuota": 3.5,
+          "porcentaje_stake": 28.97
+        }
+      ]
+    },
+    {
+      "deporte": "Bundesliga - Germany",
+      "partido": "Bayer Leverkusen vs Eintracht Frankfurt",
+      "inicio": "2026-12-19T14:30:00Z",
+      "ganancia_pct": 1.04,
+      "apuestas": [
+        {
+          "resultado": "Bayer Leverkusen",
+          "casa": "Unibet (SE)",
+          "cuota": 1.53,
+          "porcentaje_stake": 66.04
+        },
+        {
+          "resultado": "Eintracht Frankfurt",
+          "casa": "Nordic Bet",
+          "cuota": 6.0,
+          "porcentaje_stake": 16.84
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 5.9,
+          "porcentaje_stake": 17.12
+        }
+      ]
+    },
+    {
+      "deporte": "Bundesliga - Germany",
+      "partido": "SC Freiburg vs VfB Stuttgart",
+      "inicio": "2026-12-20T14:30:00Z",
+      "ganancia_pct": 0.99,
+      "apuestas": [
+        {
+          "resultado": "SC Freiburg",
+          "casa": "1xBet",
+          "cuota": 2.07,
+          "porcentaje_stake": 48.79
+        },
+        {
+          "resultado": "VfB Stuttgart",
+          "casa": "Tipico",
+          "cuota": 3.8,
+          "porcentaje_stake": 26.58
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 4.1,
+          "porcentaje_stake": 24.63
+        }
+      ]
+    },
+    {
+      "deporte": "League 1",
+      "partido": "Peterborough United vs Notts County",
+      "inicio": "2026-12-15T19:45:00Z",
+      "ganancia_pct": 0.98,
+      "apuestas": [
+        {
+          "resultado": "Notts County",
+          "casa": "Betfair",
+          "cuota": 2.9,
+          "porcentaje_stake": 34.82
+        },
+        {
+          "resultado": "Peterborough United",
+          "casa": "Matchbook",
+          "cuota": 2.72,
+          "porcentaje_stake": 37.13
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.6,
+          "porcentaje_stake": 28.05
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Champions League",
+      "partido": "Lille vs ŠK Slovan Bratislava",
+      "inicio": "2027-01-19T20:00:00Z",
+      "ganancia_pct": 0.98,
+      "apuestas": [
+        {
+          "resultado": "Lille",
+          "casa": "Unibet (NL)",
+          "cuota": 1.17,
+          "porcentaje_stake": 86.31
+        },
+        {
+          "resultado": "ŠK Slovan Bratislava",
+          "casa": "Nordic Bet",
+          "cuota": 26.0,
+          "porcentaje_stake": 3.88
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 10.3,
+          "porcentaje_stake": 9.8
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Fulham vs Brighton and Hove Albion",
+      "inicio": "2026-12-26T15:00:00Z",
+      "ganancia_pct": 0.9,
+      "apuestas": [
+        {
+          "resultado": "Brighton and Hove Albion",
+          "casa": "Unibet (NL)",
+          "cuota": 2.15,
+          "porcentaje_stake": 46.93
+        },
+        {
+          "resultado": "Fulham",
+          "casa": "Tipico",
+          "cuota": 3.9,
+          "porcentaje_stake": 25.87
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.71,
+          "porcentaje_stake": 27.2
+        }
+      ]
+    },
+    {
+      "deporte": "Serie A - Italy",
+      "partido": "Atalanta BC vs Napoli",
+      "inicio": "2026-12-20T19:45:00Z",
+      "ganancia_pct": 0.89,
+      "apuestas": [
+        {
+          "resultado": "Atalanta BC",
+          "casa": "1xBet",
+          "cuota": 2.92,
+          "porcentaje_stake": 34.55
+        },
+        {
+          "resultado": "Napoli",
+          "casa": "Betfair",
+          "cuota": 2.5,
+          "porcentaje_stake": 40.35
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Pinnacle",
+          "cuota": 4.02,
+          "porcentaje_stake": 25.1
+        }
+      ]
+    },
+    {
+      "deporte": "Big Bash",
+      "partido": "Sydney Thunder vs Adelaide Strikers",
+      "inicio": "2026-12-16T08:15:00Z",
+      "ganancia_pct": 0.84,
+      "apuestas": [
+        {
+          "resultado": "Adelaide Strikers",
+          "casa": "Betfair",
+          "cuota": 1.94,
+          "porcentaje_stake": 51.98
+        },
+        {
+          "resultado": "Sydney Thunder",
+          "casa": "Pinnacle",
+          "cuota": 2.1,
+          "porcentaje_stake": 48.02
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Europa Conference League",
+      "partido": "AS Monaco vs Lincoln Red Imps FC",
+      "inicio": "2026-12-17T20:00:00Z",
+      "ganancia_pct": 0.79,
+      "apuestas": [
+        {
+          "resultado": "AS Monaco",
+          "casa": "Betfair",
+          "cuota": 1.06,
+          "porcentaje_stake": 95.08
+        },
+        {
+          "resultado": "Lincoln Red Imps FC",
+          "casa": "1xBet",
+          "cuota": 85.0,
+          "porcentaje_stake": 1.19
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 27.0,
+          "porcentaje_stake": 3.73
+        }
+      ]
+    },
+    {
+      "deporte": "La Liga - Spain",
+      "partido": "Málaga vs Elche CF",
+      "inicio": "2027-01-03T17:30:00Z",
+      "ganancia_pct": 0.75,
+      "apuestas": [
+        {
+          "resultado": "Elche CF",
+          "casa": "Unibet (NL)",
+          "cuota": 2.8,
+          "porcentaje_stake": 35.98
+        },
+        {
+          "resultado": "Málaga",
+          "casa": "1xBet",
+          "cuota": 2.79,
+          "porcentaje_stake": 36.11
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.61,
+          "porcentaje_stake": 27.91
+        }
+      ]
+    },
+    {
+      "deporte": "Ligue 1 - France",
+      "partido": "Paris FC vs Le Havre",
+      "inicio": "2027-01-03T16:15:00Z",
+      "ganancia_pct": 0.7,
+      "apuestas": [
+        {
+          "resultado": "Le Havre",
+          "casa": "Unibet (SE)",
+          "cuota": 9.5,
+          "porcentaje_stake": 10.6
+        },
+        {
+          "resultado": "Paris FC",
+          "casa": "1xBet",
+          "cuota": 1.41,
+          "porcentaje_stake": 71.42
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 5.6,
+          "porcentaje_stake": 17.98
+        }
+      ]
+    },
+    {
+      "deporte": "Ligue 1 - France",
+      "partido": "Lille vs Strasbourg",
+      "inicio": "2027-01-03T16:15:00Z",
+      "ganancia_pct": 0.68,
+      "apuestas": [
+        {
+          "resultado": "Lille",
+          "casa": "1xBet",
+          "cuota": 1.95,
+          "porcentaje_stake": 51.63
+        },
+        {
+          "resultado": "Strasbourg",
+          "casa": "Unibet (SE)",
+          "cuota": 4.4,
+          "porcentaje_stake": 22.88
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.95,
+          "porcentaje_stake": 25.49
+        }
+      ]
+    },
+    {
+      "deporte": "La Liga - Spain",
+      "partido": "Deportivo La Coruña vs Real Madrid",
+      "inicio": "2026-12-20T20:00:00Z",
+      "ganancia_pct": 0.67,
+      "apuestas": [
+        {
+          "resultado": "Deportivo La Coruña",
+          "casa": "Betfair",
+          "cuota": 10.0,
+          "porcentaje_stake": 10.07
+        },
+        {
+          "resultado": "Real Madrid",
+          "casa": "1xBet",
+          "cuota": 1.34,
+          "porcentaje_stake": 75.13
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 6.8,
+          "porcentaje_stake": 14.8
+        }
+      ]
+    },
+    {
+      "deporte": "Championship",
+      "partido": "Southampton vs Blackburn Rovers",
+      "inicio": "2026-12-19T15:00:00Z",
+      "ganancia_pct": 0.63,
+      "apuestas": [
+        {
+          "resultado": "Blackburn Rovers",
+          "casa": "LeoVegas (SE)",
+          "cuota": 5.75,
+          "porcentaje_stake": 17.5
+        },
+        {
+          "resultado": "Southampton",
+          "casa": "Betfair",
+          "cuota": 1.66,
+          "porcentaje_stake": 60.62
+        },
+        {
+          "resultado": "Draw",
+          "casa": "LeoVegas (SE)",
+          "cuota": 4.6,
+          "porcentaje_stake": 21.88
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Nottingham Forest vs Everton",
+      "inicio": "2026-12-20T14:00:00Z",
+      "ganancia_pct": 0.63,
+      "apuestas": [
+        {
+          "resultado": "Everton",
+          "casa": "1xBet",
+          "cuota": 3.76,
+          "porcentaje_stake": 26.76
+        },
+        {
+          "resultado": "Nottingham Forest",
+          "casa": "Unibet (NL)",
+          "cuota": 2.23,
+          "porcentaje_stake": 45.13
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.58,
+          "porcentaje_stake": 28.11
+        }
+      ]
+    },
+    {
+      "deporte": "La Liga - Spain",
+      "partido": "Levante vs Valencia",
+      "inicio": "2027-01-02T15:15:00Z",
+      "ganancia_pct": 0.58,
+      "apuestas": [
+        {
+          "resultado": "Levante",
+          "casa": "Betfair",
+          "cuota": 2.7,
+          "porcentaje_stake": 37.25
+        },
+        {
+          "resultado": "Valencia",
+          "casa": "Unibet (NL)",
+          "cuota": 2.95,
+          "porcentaje_stake": 34.09
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.51,
+          "porcentaje_stake": 28.65
+        }
+      ]
+    },
+    {
+      "deporte": "Serie A - Italy",
+      "partido": "AS Roma vs Juventus",
+      "inicio": "2026-12-19T19:45:00Z",
+      "ganancia_pct": 0.52,
+      "apuestas": [
+        {
+          "resultado": "AS Roma",
+          "casa": "1xBet",
+          "cuota": 1.99,
+          "porcentaje_stake": 50.51
+        },
+        {
+          "resultado": "Juventus",
+          "casa": "Betfair",
+          "cuota": 4.3,
+          "porcentaje_stake": 23.38
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.85,
+          "porcentaje_stake": 26.11
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Arsenal vs Manchester United",
+      "inicio": "2026-12-20T16:30:00Z",
+      "ganancia_pct": 0.51,
+      "apuestas": [
+        {
+          "resultado": "Arsenal",
+          "casa": "Betfair",
+          "cuota": 1.4,
+          "porcentaje_stake": 71.8
+        },
+        {
+          "resultado": "Manchester United",
+          "casa": "1xBet",
+          "cuota": 9.0,
+          "porcentaje_stake": 11.17
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 5.9,
+          "porcentaje_stake": 17.04
+        }
+      ]
+    },
+    {
+      "deporte": "Serie A - Italy",
+      "partido": "Torino vs Cagliari",
+      "inicio": "2026-12-20T14:00:00Z",
+      "ganancia_pct": 0.45,
+      "apuestas": [
+        {
+          "resultado": "Cagliari",
+          "casa": "Betfair",
+          "cuota": 4.2,
+          "porcentaje_stake": 23.92
+        },
+        {
+          "resultado": "Torino",
+          "casa": "Betfair",
+          "cuota": 2.12,
+          "porcentaje_stake": 47.38
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.5,
+          "porcentaje_stake": 28.7
+        }
+      ]
+    },
+    {
+      "deporte": "Copa del Rey",
+      "partido": "CE Europa vs Málaga",
+      "inicio": "2026-12-15T18:01:00Z",
+      "ganancia_pct": 0.45,
+      "apuestas": [
+        {
+          "resultado": "CE Europa",
+          "casa": "Betfair",
+          "cuota": 3.75,
+          "porcentaje_stake": 26.79
+        },
+        {
+          "resultado": "Málaga",
+          "casa": "Betfair",
+          "cuota": 2.58,
+          "porcentaje_stake": 38.93
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Pinnacle",
+          "cuota": 2.93,
+          "porcentaje_stake": 34.28
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Coventry City vs Chelsea",
+      "inicio": "2026-12-27T14:00:00Z",
+      "ganancia_pct": 0.41,
+      "apuestas": [
+        {
+          "resultado": "Chelsea",
+          "casa": "1xBet",
+          "cuota": 1.83,
+          "porcentaje_stake": 54.87
+        },
+        {
+          "resultado": "Coventry City",
+          "casa": "Betsson",
+          "cuota": 4.61,
+          "porcentaje_stake": 21.78
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Pinnacle",
+          "cuota": 4.3,
+          "porcentaje_stake": 23.35
+        }
+      ]
+    },
+    {
+      "deporte": "Serie A - Italy",
+      "partido": "Sassuolo vs Parma",
+      "inicio": "2026-12-19T14:00:00Z",
+      "ganancia_pct": 0.4,
+      "apuestas": [
+        {
+          "resultado": "Parma",
+          "casa": "1xBet",
+          "cuota": 4.53,
+          "porcentaje_stake": 22.16
+        },
+        {
+          "resultado": "Sassuolo",
+          "casa": "Betfair",
+          "cuota": 1.92,
+          "porcentaje_stake": 52.29
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.93,
+          "porcentaje_stake": 25.55
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Europa Conference League",
+      "partido": "Ajax vs Getafe",
+      "inicio": "2026-12-17T20:00:00Z",
+      "ganancia_pct": 0.39,
+      "apuestas": [
+        {
+          "resultado": "Ajax",
+          "casa": "Betfair",
+          "cuota": 1.5,
+          "porcentaje_stake": 66.93
+        },
+        {
+          "resultado": "Getafe",
+          "casa": "Unibet (NL)",
+          "cuota": 7.5,
+          "porcentaje_stake": 13.39
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Matchbook",
+          "cuota": 5.1,
+          "porcentaje_stake": 19.69
+        }
+      ]
+    },
+    {
+      "deporte": "League 1",
+      "partido": "Barnsley vs Milton Keynes Dons",
+      "inicio": "2026-12-15T19:45:00Z",
+      "ganancia_pct": 0.31,
+      "apuestas": [
+        {
+          "resultado": "Barnsley",
+          "casa": "Matchbook",
+          "cuota": 3.5,
+          "porcentaje_stake": 28.66
+        },
+        {
+          "resultado": "Milton Keynes Dons",
+          "casa": "Pinnacle",
+          "cuota": 2.14,
+          "porcentaje_stake": 46.87
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Matchbook",
+          "cuota": 4.1,
+          "porcentaje_stake": 24.47
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Newcastle United vs Manchester City",
+      "inicio": "2026-12-26T20:00:00Z",
+      "ganancia_pct": 0.3,
+      "apuestas": [
+        {
+          "resultado": "Manchester City",
+          "casa": "1xBet",
+          "cuota": 1.92,
+          "porcentaje_stake": 52.24
+        },
+        {
+          "resultado": "Newcastle United",
+          "casa": "Tipico",
+          "cuota": 4.2,
+          "porcentaje_stake": 23.88
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (NL)",
+          "cuota": 4.2,
+          "porcentaje_stake": 23.88
+        }
+      ]
+    },
+    {
+      "deporte": "Ligue 1 - France",
+      "partido": "Le Mans FC vs Lyon",
+      "inicio": "2027-01-03T14:00:00Z",
+      "ganancia_pct": 0.3,
+      "apuestas": [
+        {
+          "resultado": "Le Mans FC",
+          "casa": "1xBet",
+          "cuota": 4.42,
+          "porcentaje_stake": 22.69
+        },
+        {
+          "resultado": "Lyon",
+          "casa": "1xBet",
+          "cuota": 1.97,
+          "porcentaje_stake": 50.91
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.8,
+          "porcentaje_stake": 26.39
+        }
+      ]
+    },
+    {
+      "deporte": "La Liga - Spain",
+      "partido": "Barcelona vs Real Sociedad",
+      "inicio": "2026-12-19T20:00:00Z",
+      "ganancia_pct": 0.28,
+      "apuestas": [
+        {
+          "resultado": "Barcelona",
+          "casa": "Betfair",
+          "cuota": 1.15,
+          "porcentaje_stake": 87.2
+        },
+        {
+          "resultado": "Real Sociedad",
+          "casa": "Unibet (NL)",
+          "cuota": 21.0,
+          "porcentaje_stake": 4.78
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 12.5,
+          "porcentaje_stake": 8.02
+        }
+      ]
+    },
+    {
+      "deporte": "Ligue 1 - France",
+      "partido": "Brest vs Marseille",
+      "inicio": "2027-01-02T16:00:00Z",
+      "ganancia_pct": 0.26,
+      "apuestas": [
+        {
+          "resultado": "Brest",
+          "casa": "1xBet",
+          "cuota": 2.83,
+          "porcentaje_stake": 35.43
+        },
+        {
+          "resultado": "Marseille",
+          "casa": "1xBet",
+          "cuota": 2.65,
+          "porcentaje_stake": 37.83
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (SE)",
+          "cuota": 3.75,
+          "porcentaje_stake": 26.74
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Europa League",
+      "partido": "Ferencváros TC vs Juventus",
+      "inicio": "2027-01-21T17:45:00Z",
+      "ganancia_pct": 0.26,
+      "apuestas": [
+        {
+          "resultado": "Ferencváros TC",
+          "casa": "1xBet",
+          "cuota": 4.66,
+          "porcentaje_stake": 21.51
+        },
+        {
+          "resultado": "Juventus",
+          "casa": "Betsson",
+          "cuota": 1.98,
+          "porcentaje_stake": 50.64
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.6,
+          "porcentaje_stake": 27.85
+        }
+      ]
+    },
+    {
+      "deporte": "Serie A - Italy",
+      "partido": "Lecce vs Inter Milan",
+      "inicio": "2026-12-18T19:45:00Z",
+      "ganancia_pct": 0.22,
+      "apuestas": [
+        {
+          "resultado": "Inter Milan",
+          "casa": "1xBet",
+          "cuota": 1.34,
+          "porcentaje_stake": 74.79
+        },
+        {
+          "resultado": "Lecce",
+          "casa": "Betfair",
+          "cuota": 10.0,
+          "porcentaje_stake": 10.02
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Matchbook",
+          "cuota": 6.6,
+          "porcentaje_stake": 15.19
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Liverpool vs Tottenham Hotspur",
+      "inicio": "2026-12-19T17:30:00Z",
+      "ganancia_pct": 0.17,
+      "apuestas": [
+        {
+          "resultado": "Liverpool",
+          "casa": "1xBet",
+          "cuota": 1.98,
+          "porcentaje_stake": 50.59
+        },
+        {
+          "resultado": "Tottenham Hotspur",
+          "casa": "Betfair",
+          "cuota": 4.1,
+          "porcentaje_stake": 24.43
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 4.01,
+          "porcentaje_stake": 24.98
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Brentford vs Newcastle United",
+      "inicio": "2026-12-19T12:30:00Z",
+      "ganancia_pct": 0.16,
+      "apuestas": [
+        {
+          "resultado": "Brentford",
+          "casa": "Betfair",
+          "cuota": 2.02,
+          "porcentaje_stake": 49.59
+        },
+        {
+          "resultado": "Newcastle United",
+          "casa": "Betfair",
+          "cuota": 3.9,
+          "porcentaje_stake": 25.68
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 4.05,
+          "porcentaje_stake": 24.73
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Nations League",
+      "partido": "Netherlands vs Portugal",
+      "inicio": "2027-03-27T19:45:00Z",
+      "ganancia_pct": 0.16,
+      "apuestas": [
+        {
+          "resultado": "Netherlands",
+          "casa": "Unibet (SE)",
+          "cuota": 2.38,
+          "porcentaje_stake": 42.09
+        },
+        {
+          "resultado": "Portugal",
+          "casa": "1xBet",
+          "cuota": 3.21,
+          "porcentaje_stake": 31.2
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.75,
+          "porcentaje_stake": 26.71
+        }
+      ]
+    },
+    {
+      "deporte": "EPL",
+      "partido": "Sunderland vs Crystal Palace",
+      "inicio": "2026-12-20T14:00:00Z",
+      "ganancia_pct": 0.14,
+      "apuestas": [
+        {
+          "resultado": "Crystal Palace",
+          "casa": "Betfair",
+          "cuota": 3.3,
+          "porcentaje_stake": 30.35
+        },
+        {
+          "resultado": "Sunderland",
+          "casa": "Betfair",
+          "cuota": 2.44,
+          "porcentaje_stake": 41.04
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Unibet (NL)",
+          "cuota": 3.5,
+          "porcentaje_stake": 28.61
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Europa Conference League",
+      "partido": "Universitatea Craiova vs FC Copenhagen",
+      "inicio": "2026-12-17T20:00:00Z",
+      "ganancia_pct": 0.13,
+      "apuestas": [
+        {
+          "resultado": "FC Copenhagen",
+          "casa": "Betfair",
+          "cuota": 3.05,
+          "porcentaje_stake": 32.83
+        },
+        {
+          "resultado": "Universitatea Craiova",
+          "casa": "1xBet",
+          "cuota": 2.57,
+          "porcentaje_stake": 38.96
+        },
+        {
+          "resultado": "Draw",
+          "casa": "Betfair",
+          "cuota": 3.55,
+          "porcentaje_stake": 28.21
+        }
+      ]
+    },
+    {
+      "deporte": "UEFA Europa League",
+      "partido": "NEC Nijmegen vs Benfica",
+      "inicio": "2027-01-21T17:45:00Z",
+      "ganancia_pct": 0.01,
+      "apuestas": [
+        {
+          "resultado": "Benfica",
+          "casa": "Nordic Bet",
+          "cuota": 1.92,
+          "porcentaje_stake": 52.09
+        },
+        {
+          "resultado": "NEC Nijmegen",
+          "casa": "1xBet",
+          "cuota": 4.44,
+          "porcentaje_stake": 22.53
+        },
+        {
+          "resultado": "Draw",
+          "casa": "1xBet",
+          "cuota": 3.94,
+          "porcentaje_stake": 25.38
+        }
+      ]
+    }
+  ]
+}
