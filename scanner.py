@@ -5,9 +5,19 @@ import urllib.request
 import urllib.parse
 
 API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
-REGIONS = "eu"
+REGIONS = "eu,uk"
 MARKETS = "h2h"
 ODDS_FORMAT = "decimal"
+
+# Filtros de realismo:
+# Si dejas CASAS_PERMITIDAS = [] usa todas las casas de REGIONS.
+# Si agregas nombres (ej: ["Bet365", "William Hill"]), solo compara entre esas.
+CASAS_PERMITIDAS = []
+
+# Margen realista: evita falsos positivos enormes (cuotas colgadas/viejas) y micro-ruido
+GANANCIA_MIN_PCT = 0.2
+GANANCIA_MAX_PCT = 8.0
+
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -17,30 +27,46 @@ def fetch_json(url):
         data = json.loads(resp.read().decode("utf-8"))
         return data, remaining, used
 
+
+def casa_habilitada(nombre_casa):
+    if not CASAS_PERMITIDAS:
+        return True
+    nombre_limpio = nombre_casa.strip().lower()
+    return any(permitida.strip().lower() in nombre_limpio for permitida in CASAS_PERMITIDAS)
+
+
 def calcular_arbitraje_evento(evento):
     bookmakers = evento.get("bookmakers") or []
     if not bookmakers:
         return None
 
     mejores = {}
+    casas_usadas = set()
+
     for casa in bookmakers:
-        nombre_casa = casa.get("title") or casa.get("key") or "Casa"
+        nombre_casa = casa.get("title") or casa.get("key") or ""
+        if not nombre_casa or not casa_habilitada(nombre_casa):
+            continue
+
         for mercado in (casa.get("markets") or []):
             if mercado.get("key") != "h2h":
                 continue
             for opcion in (mercado.get("outcomes") or []):
                 nombre_op = opcion.get("name")
                 cuota = opcion.get("price")
-                if not nombre_op or not cuota or cuota <= 1.0:
+                if not nombre_op or not isinstance(cuota, (int, float)) or cuota <= 1.01:
                     continue
+
                 if nombre_op not in mejores or cuota > mejores[nombre_op]["cuota"]:
                     mejores[nombre_op] = {
                         "resultado": nombre_op,
                         "casa": nombre_casa,
                         "cuota": float(cuota),
                     }
+                    casas_usadas.add(nombre_casa)
 
-    if len(mejores) < 2:
+    # Necesitamos al menos 2 resultados y al menos 2 casas distintas
+    if len(mejores) < 2 or len(casas_usadas) < 2:
         return None
 
     suma_inversa = sum(1.0 / item["cuota"] for item in mejores.values())
@@ -48,9 +74,11 @@ def calcular_arbitraje_evento(evento):
         return None
 
     ganancia_pct = ((1.0 / suma_inversa) - 1.0) * 100.0
+    if ganancia_pct < GANANCIA_MIN_PCT or ganancia_pct > GANANCIA_MAX_PCT:
+        return None
+
     apuestas = []
     for item in mejores.values():
-        # Proporción de stake para ganancia pareja
         proporcion_stake = ((1.0 / item["cuota"]) / suma_inversa) * 100.0
         apuestas.append({
             "resultado": item["resultado"],
@@ -66,6 +94,7 @@ def calcular_arbitraje_evento(evento):
         "ganancia_pct": round(ganancia_pct, 2),
         "apuestas": apuestas,
     }
+
 
 def main():
     if not API_KEY:
@@ -119,6 +148,7 @@ def main():
         json.dump(salida, f, ensure_ascii=False, indent=2)
 
     print(f"Listo: {len(oportunidades)} oportunidades en {ligas_revisadas} ligas. Restantes: {remaining}")
+
 
 if __name__ == "__main__":
     main()
