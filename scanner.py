@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import urllib.request
 import urllib.parse
 
@@ -9,12 +9,14 @@ REGIONS = "eu,uk"
 MARKETS = "h2h"
 ODDS_FORMAT = "decimal"
 
-# Filtros de realismo:
-# Si dejas CASAS_PERMITIDAS = [] usa todas las casas de REGIONS.
-# Si agregas nombres (ej: ["Bet365", "William Hill"]), solo compara entre esas.
-CASAS_PERMITIDAS = []
+# Filtro de tiempo (en UTC):
+# Solo partidos que empiecen desde (ahora - MINUTOS_TOLERANCIA_INICIO)
+# hasta (ahora + MAX_HORAS_ADELANTE)
+MINUTOS_TOLERANCIA_INICIO = 0
+MAX_HORAS_ADELANTE = 6
 
-# Margen realista: evita falsos positivos enormes (cuotas colgadas/viejas) y micro-ruido
+# Filtros de realismo:
+CASAS_PERMITIDAS = []
 GANANCIA_MIN_PCT = 0.2
 GANANCIA_MAX_PCT = 8.0
 
@@ -26,6 +28,31 @@ def fetch_json(url):
         used = resp.headers.get("x-requests-used")
         data = json.loads(resp.read().decode("utf-8"))
         return data, remaining, used
+
+
+def parsear_hora_iso(valor_iso):
+    if not valor_iso:
+        return None
+    try:
+        # Maneja sufijo "Z" o desplazamiento "+00:00"
+        normalizado = valor_iso.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(normalizado)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def partido_en_ventana_proxima(evento, ahora_utc):
+    inicio_dt = parsear_hora_iso(evento.get("commence_time"))
+    if not inicio_dt:
+        return False
+
+    limite_inferior = ahora_utc - timedelta(minutes=MINUTOS_TOLERANCIA_INICIO)
+    limite_superior = ahora_utc + timedelta(hours=MAX_HORAS_ADELANTE)
+
+    return limite_inferior <= inicio_dt <= limite_superior
 
 
 def casa_habilitada(nombre_casa):
@@ -65,7 +92,6 @@ def calcular_arbitraje_evento(evento):
                     }
                     casas_usadas.add(nombre_casa)
 
-    # Necesitamos al menos 2 resultados y al menos 2 casas distintas
     if len(mejores) < 2 or len(casas_usadas) < 2:
         return None
 
@@ -100,6 +126,7 @@ def main():
     if not API_KEY:
         raise RuntimeError("Falta configurar la variable de entorno ODDS_API_KEY.")
 
+    ahora_utc = datetime.now(timezone.utc)
     sports_url = f"https://api.the-odds-api.com/v4/sports/?{urllib.parse.urlencode({'apiKey': API_KEY})}"
     deportes, remaining, used = fetch_json(sports_url)
 
@@ -127,16 +154,19 @@ def main():
                     used = used_now
                 if isinstance(eventos, list):
                     for ev in eventos:
+                        if not partido_en_ventana_proxima(ev, ahora_utc):
+                            continue
                         arb = calcular_arbitraje_evento(ev)
                         if arb:
                             oportunidades.append(arb)
             except Exception as e:
                 print(f"Aviso en {sport_key}: {e}")
 
-    oportunidades.sort(key=lambda x: x["ganancia_pct"], reverse=True)
+    oportunidades.sort(key=lambda x: (x["inicio"], -x["ganancia_pct"]))
 
     salida = {
-        "actualizado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "actualizado_utc": ahora_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "ventana_horas": MAX_HORAS_ADELANTE,
         "ligas_revisadas": ligas_revisadas,
         "creditos_restantes": remaining,
         "creditos_usados": used,
@@ -147,7 +177,7 @@ def main():
     with open("oportunidades.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
 
-    print(f"Listo: {len(oportunidades)} oportunidades en {ligas_revisadas} ligas. Restantes: {remaining}")
+    print(f"Listo: {len(oportunidades)} oportunidades próximas en {ligas_revisadas} ligas. Restantes: {remaining}")
 
 
 if __name__ == "__main__":
