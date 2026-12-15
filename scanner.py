@@ -1,0 +1,124 @@
+import json
+import os
+from datetime import datetime, timezone
+import urllib.request
+import urllib.parse
+
+API_KEY = os.environ.get("ODDS_API_KEY", "").strip()
+REGIONS = "eu"
+MARKETS = "h2h"
+ODDS_FORMAT = "decimal"
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        remaining = resp.headers.get("x-requests-remaining")
+        used = resp.headers.get("x-requests-used")
+        data = json.loads(resp.read().decode("utf-8"))
+        return data, remaining, used
+
+def calcular_arbitraje_evento(evento):
+    bookmakers = evento.get("bookmakers") or []
+    if not bookmakers:
+        return None
+
+    mejores = {}
+    for casa in bookmakers:
+        nombre_casa = casa.get("title") or casa.get("key") or "Casa"
+        for mercado in (casa.get("markets") or []):
+            if mercado.get("key") != "h2h":
+                continue
+            for opcion in (mercado.get("outcomes") or []):
+                nombre_op = opcion.get("name")
+                cuota = opcion.get("price")
+                if not nombre_op or not cuota or cuota <= 1.0:
+                    continue
+                if nombre_op not in mejores or cuota > mejores[nombre_op]["cuota"]:
+                    mejores[nombre_op] = {
+                        "resultado": nombre_op,
+                        "casa": nombre_casa,
+                        "cuota": float(cuota),
+                    }
+
+    if len(mejores) < 2:
+        return None
+
+    suma_inversa = sum(1.0 / item["cuota"] for item in mejores.values())
+    if suma_inversa >= 1.0:
+        return None
+
+    ganancia_pct = ((1.0 / suma_inversa) - 1.0) * 100.0
+    apuestas = []
+    for item in mejores.values():
+        # Proporción de stake para ganancia pareja
+        proporcion_stake = ((1.0 / item["cuota"]) / suma_inversa) * 100.0
+        apuestas.append({
+            "resultado": item["resultado"],
+            "casa": item["casa"],
+            "cuota": round(item["cuota"], 3),
+            "porcentaje_stake": round(proporcion_stake, 2),
+        })
+
+    return {
+        "deporte": evento.get("sport_title") or evento.get("sport_key") or "Deporte",
+        "partido": f"{evento.get('home_team', 'Local')} vs {evento.get('away_team', 'Visitante')}",
+        "inicio": evento.get("commence_time", ""),
+        "ganancia_pct": round(ganancia_pct, 2),
+        "apuestas": apuestas,
+    }
+
+def main():
+    if not API_KEY:
+        raise RuntimeError("Falta configurar la variable de entorno ODDS_API_KEY.")
+
+    sports_url = f"https://api.the-odds-api.com/v4/sports/?{urllib.parse.urlencode({'apiKey': API_KEY})}"
+    deportes, remaining, used = fetch_json(sports_url)
+
+    oportunidades = []
+    ligas_revisadas = 0
+
+    if isinstance(deportes, list):
+        for dep in deportes:
+            if not dep.get("active"):
+                continue
+            sport_key = dep.get("key")
+            if not sport_key:
+                continue
+
+            ligas_revisadas += 1
+            odds_url = (
+                f"https://api.the-odds-api.com/v4/sports/{urllib.parse.urlencode({'k': sport_key})[2:]}/odds/?"
+                f"{urllib.parse.urlencode({'apiKey': API_KEY, 'regions': REGIONS, 'markets': MARKETS, 'oddsFormat': ODDS_FORMAT})}"
+            )
+            try:
+                eventos, rem_now, used_now = fetch_json(odds_url)
+                if rem_now is not None:
+                    remaining = rem_now
+                if used_now is not None:
+                    used = used_now
+                if isinstance(eventos, list):
+                    for ev in eventos:
+                        arb = calcular_arbitraje_evento(ev)
+                        if arb:
+                            oportunidades.append(arb)
+            except Exception as e:
+                print(f"Aviso en {sport_key}: {e}")
+
+    oportunidades.sort(key=lambda x: x["ganancia_pct"], reverse=True)
+
+    salida = {
+        "actualizado_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "ligas_revisadas": ligas_revisadas,
+        "creditos_restantes": remaining,
+        "creditos_usados": used,
+        "total_oportunidades": len(oportunidades),
+        "oportunidades": oportunidades,
+    }
+
+    with open("oportunidades.json", "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, indent=2)
+
+    print(f"Listo: {len(oportunidades)} oportunidades en {ligas_revisadas} ligas. Restantes: {remaining}")
+
+if __name__ == "__main__":
+    main()
