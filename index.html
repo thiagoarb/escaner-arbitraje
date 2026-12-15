@@ -8,12 +8,14 @@
         body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
         .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 14px; border: 1px solid #334155; }
         h1 { margin: 0 0 6px 0; font-size: 1.3rem; color: #38bdf8; }
-        .meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px; }
+        .meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px; }
         label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 4px; }
         input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; box-sizing: border-box; }
-        .league { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-bottom: 4px; }
-        .profit { color: #10b981; font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
-        .match { font-weight: 600; font-size: 1rem; margin-bottom: 10px; }
+        .league { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: #38bdf8; margin-bottom: 4px; font-weight: 600; }
+        .market { display: inline-block; background: #334155; color: #e2e8f0; font-size: 0.8rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+        .profit { color: #10b981; font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; }
+        .match { font-weight: 600; font-size: 1.02rem; margin-bottom: 4px; }
+        .time { font-size: 0.88rem; color: #fbbf24; font-weight: 600; margin-bottom: 10px; }
         .bets { background: #0f172a; border-radius: 8px; padding: 10px; border-left: 4px solid #10b981; }
         .bet-row { padding: 5px 0; border-bottom: 1px solid #1e293b; font-size: 0.92rem; }
         .bet-row:last-child { border-bottom: none; }
@@ -37,6 +39,18 @@
 
         bankInput.addEventListener('input', renderizar);
 
+        function formatearHora(isoStr) {
+            if (!isoStr) return 'Horario no disponible';
+            const fecha = new Date(isoStr);
+            if (isNaN(fecha.getTime())) return isoStr;
+            return fecha.toLocaleString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            }) + ' hs';
+        }
+
         async function cargarDatos() {
             try {
                 const resp = await fetch(`oportunidades.json?t=${Date.now()}`);
@@ -54,16 +68,19 @@
             const bank = parseFloat(bankInput.value) || 0;
             const restantes = datosActuales.creditos_restantes ?? 'N/A';
 
-            metaEl.textContent = `Actualizado: ${datosActuales.actualizado_utc} · Créditos restantes: ${restantes}`;
+            metaEl.textContent = `Actualizado: ${datosActuales.actualizado_utc} · Encontradas: ${datosActuales.total_oportunidades || 0} · Créditos: ${restantes}`;
 
             const opps = datosActuales.oportunidades || [];
             if (opps.length === 0) {
-                listEl.innerHTML = `<div class="card">No se encontraron arbitrajes en el último escaneo (${datosActuales.ligas_revisadas || 0} ligas revisadas).</div>`;
+                listEl.innerHTML = `<div class="card">No se encontraron arbitrajes en las próximas ${datosActuales.ventana_horas || 6} hs.</div>`;
                 return;
             }
 
             listEl.innerHTML = opps.map(op => {
                 const gananciaEstimada = (bank * (op.ganancia_pct / 100)).toFixed(2);
+                const horario = formatearHora(op.inicio);
+                const mercado = op.mercado || 'Mercado general';
+
                 const filas = (op.apuestas || []).map(ap => {
                     const monto = ((bank * (ap.porcentaje_stake || 0)) / 100).toFixed(2);
                     return `<div class="bet-row">• <b>${ap.resultado}</b> en <b>${ap.casa}</b> @ <b>${ap.cuota}</b> → Apostar <b>$${monto}</b></div>`;
@@ -72,10 +89,10 @@
                 return `
                     <div class="card">
                         <div class="league">${op.deporte}</div>
+                        <div class="market">📊 Mercado: ${mercado}</div>
                         <div class="profit">+${op.ganancia_pct}% ganancia segura (+$${gananciaEstimada})</div>
                         <div class="match">${op.partido}</div>
-                        const inicioTexto = op.inicio ? new Date(op.inicio).toLocaleString('es-AR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
-                        <div class="meta">Empieza: ${inicioTexto}</div>
+                        <div class="time">🕒 Empieza: ${horario}</div>
                         <div class="bets">${filas}</div>
                     </div>
                 `;
