@@ -74,6 +74,7 @@
                         <div class="league">${op.deporte}</div>
                         <div class="profit">+${op.ganancia_pct}% ganancia segura (+$${gananciaEstimada})</div>
                         <div class="match">${op.partido}</div>
+                        const inicioTexto = op.inicio ? new Date(op.inicio).toLocaleString('es-AR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : '';
                         <div class="bets">${filas}</div>
                     </div>
                 `;
