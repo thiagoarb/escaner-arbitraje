@@ -1,9 +1,115 @@
 {
-  "actualizado_utc": "2027-01-01 12:37 UTC",
+  "actualizado_utc": "2027-01-01 18:25 UTC",
   "ventana_horas": 6,
-  "ligas_revisadas": 62,
-  "creditos_restantes": "188",
-  "creditos_usados": "312",
-  "total_oportunidades": 0,
-  "oportunidades": []
+  "ligas_revisadas": 63,
+  "creditos_restantes": "2",
+  "creditos_usados": "498",
+  "total_oportunidades": 5,
+  "oportunidades": [
+    {
+      "deporte": "NHL",
+      "mercado": "Total (6.5)",
+      "partido": "Nashville Predators vs Florida Panthers",
+      "inicio": "2027-01-01T19:10:00Z",
+      "ganancia_pct": 5.97,
+      "apuestas": [
+        {
+          "resultado": "Más de 6.5",
+          "casa": "Virgin Bet",
+          "cuota": 2.28,
+          "porcentaje_stake": 46.48
+        },
+        {
+          "resultado": "Menos de 6.5",
+          "casa": "Matchbook",
+          "cuota": 1.98,
+          "porcentaje_stake": 53.52
+        }
+      ]
+    },
+    {
+      "deporte": "NHL",
+      "mercado": "Total (6.5)",
+      "partido": "Anaheim Ducks vs New Jersey Devils",
+      "inicio": "2027-01-01T21:10:00Z",
+      "ganancia_pct": 5.49,
+      "apuestas": [
+        {
+          "resultado": "Más de 6.5",
+          "casa": "Coolbet",
+          "cuota": 2.01,
+          "porcentaje_stake": 52.48
+        },
+        {
+          "resultado": "Menos de 6.5",
+          "casa": "Matchbook",
+          "cuota": 2.22,
+          "porcentaje_stake": 47.52
+        }
+      ]
+    },
+    {
+      "deporte": "NHL",
+      "mercado": "Total (6.5)",
+      "partido": "Pittsburgh Penguins vs Minnesota Wild",
+      "inicio": "2027-01-01T23:10:00Z",
+      "ganancia_pct": 4.21,
+      "apuestas": [
+        {
+          "resultado": "Más de 6.5",
+          "casa": "Unibet (SE)",
+          "cuota": 2.2,
+          "porcentaje_stake": 47.37
+        },
+        {
+          "resultado": "Menos de 6.5",
+          "casa": "BetOnline.ag",
+          "cuota": 1.98,
+          "porcentaje_stake": 52.63
+        }
+      ]
+    },
+    {
+      "deporte": "NHL",
+      "mercado": "Total (6.5)",
+      "partido": "San Jose Sharks vs Philadelphia Flyers",
+      "inicio": "2027-01-01T21:10:00Z",
+      "ganancia_pct": 1.83,
+      "apuestas": [
+        {
+          "resultado": "Más de 6.5",
+          "casa": "Unibet (NL)",
+          "cuota": 2.28,
+          "porcentaje_stake": 44.66
+        },
+        {
+          "resultado": "Menos de 6.5",
+          "casa": "Matchbook",
+          "cuota": 1.84,
+          "porcentaje_stake": 55.34
+        }
+      ]
+    },
+    {
+      "deporte": "NCAAB",
+      "mercado": "Ganador (1X2 / ML)",
+      "partido": "Murray St Racers vs Drake Bulldogs",
+      "inicio": "2027-01-01T21:00:00Z",
+      "ganancia_pct": 1.1,
+      "apuestas": [
+        {
+          "resultado": "Drake Bulldogs",
+          "casa": "Betfair",
+          "cuota": 12.5,
+          "porcentaje_stake": 8.09
+        },
+        {
+          "resultado": "Murray St Racers",
+          "casa": "1xBet",
+          "cuota": 1.1,
+          "porcentaje_stake": 91.91
+        }
+      ]
+    }
+  ]
 }
